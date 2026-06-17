@@ -1,10 +1,24 @@
 // src\foods\foods.controller.ts
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+// src\foods\foods.controller.ts
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  //UseGuards,
+} from '@nestjs/common';
 import { FoodsService } from './foods.service';
 import { CreateFoodDto } from './dto/create-food.dto';
 import { UpdateFoodDto } from './dto/update-food.dto';
+import { ManyToOne, OneToMany } from 'typeorm';
+import { Category } from 'src/categories/entities/category.entity';
+//import { AuthGuard } from '@nestjs/passport';
 
 @Controller('foods')
+//@UseGuards(AuthGuard('jwt'))
 export class FoodsController {
   constructor(private readonly foodsService: FoodsService) {}
 
@@ -32,4 +46,5 @@ export class FoodsController {
   remove(@Param('id') id: string) {
     return this.foodsService.remove(+id);
   }
+  
 }

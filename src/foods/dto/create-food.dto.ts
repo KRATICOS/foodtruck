@@ -1,5 +1,6 @@
 // src\foods\dto\create-food.dto.ts
 import { IsNumber, IsString, IsNotEmpty } from 'class-validator';
+import { Category } from 'src/categories/entities/category.entity';
 export class CreateFoodDto {
   @IsString()
   @IsNotEmpty()
@@ -15,5 +16,5 @@ export class CreateFoodDto {
   image!: string;
   @IsString()
   @IsNotEmpty()
-  category!: string;
+  category!: Category;
 }

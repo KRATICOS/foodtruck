@@ -1,20 +1,30 @@
 // src\foods\entities\food.entity.ts
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+import { Category } from 'src/categories/entities/category.entity';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Food {
   @PrimaryGeneratedColumn()
   id!: number;
+
   @Column()
   name!: string;
+
   @Column()
   description!: string;
-  @Column()
+
+  @Column('decimal')
   price!: number;
+
   @Column()
   image!: string;
-  @Column()
-  category!: string;
+
   @Column({ default: true })
   isAvailable!: boolean;
+
+  @ManyToOne(() => Category, (category) => category.foods, {
+    nullable: false,
+  })
+  category!: Category;
 }
