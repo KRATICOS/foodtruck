@@ -8,7 +8,7 @@ export class Food {
   id!: number;
 
   @Column()
-  name!: string;
+  nombres!: string;
 
   @Column()
   description!: string;
